@@ -45,7 +45,7 @@ The site is a fast, accessible single-page app with light and dark themes. It's 
 │   │   ├── projects/               ← project screenshots (16:10)
 │   │   └── certificates/           ← certificate images
 │   ├── cv/
-│   │   └── Rebeca-Sedekia-CV.pdf   ← your CV (draft generated from the portfolio content)
+│   │   └── Rebeca-Sedekia-CV.pdf   ← your CV (built from scripts/cv/cv.html with `npm run cv`)
 │   ├── favicon.svg                 ← "RS" monogram favicon
 │   ├── apple-touch-icon.png
 │   └── og-image.png                ← social-media preview image (1200×630)
@@ -118,7 +118,7 @@ You don't need to touch any components. **Everything is in `src/data/`:**
 Search the project for `TODO` to find every field that still needs real information.
 
 1. **Profile photo:** replace `public/images/profile.jpg` with your own portrait. A 4:5 ratio works best, about 800×1000 px, saved as a JPG under 250 kB.
-2. **CV:** replace `public/cv/Rebeca-Sedekia-CV.pdf` with your own CV and keep the same file name. The included file is a draft built *only* from the information on this site. Review it before you use it.
+2. **CV:** the PDF at `public/cv/Rebeca-Sedekia-CV.pdf` is built from `scripts/cv/cv.html`. Edit that file, then run `npm run cv` to rebuild the PDF (it needs Playwright: `npm i -D playwright && npx playwright install chromium`). The script warns you if the CV no longer fits on one A4 page. You can also replace the PDF with your own; keep the same file name.
 3. **Project screenshots:** add screenshots to `public/images/projects/` (16:10 ratio, about 1200×750, JPG or WebP). Then update each project's `image` in `src/data/projects.ts`.
 4. **Project details:** for each project, fill in `githubUrl`, `demoUrl` and `technologies`. Only list what is accurate. Empty values show "coming soon" or stay hidden.
 5. **Experience:** add your training dates (`period`) and any specific `activities` in `src/data/experience.ts`.
