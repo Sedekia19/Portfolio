@@ -16,7 +16,13 @@ export default function Home() {
   useEffect(() => {
     document.title = 'Rebeca Sedekia — Computer Engineering Student & Aspiring Software Engineer'
     if (!hash) return
-    const id = decodeURIComponent(hash.slice(1))
+    let id: string
+    try {
+      id = decodeURIComponent(hash.slice(1))
+    } catch {
+      // A malformed fragment has no section to scroll to.
+      return
+    }
     const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60)
     return () => window.clearTimeout(t)
   }, [hash])
