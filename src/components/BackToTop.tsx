@@ -1,10 +1,26 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useScrolledPast } from '../hooks/useScrollPosition'
 
-/** Floating button that appears after scrolling down. */
+/**
+ * Floating button that appears after scrolling down. It hides while the footer
+ * is on screen: the footer has its own "Back to top" link, and the floating
+ * button would otherwise cover the footer text on small screens.
+ */
 export function BackToTop() {
-  const visible = useScrolledPast(700)
+  const scrolled = useScrolledPast(700)
+  const [footerInView, setFooterInView] = useState(false)
+
+  useEffect(() => {
+    const footer = document.querySelector('footer')
+    if (!footer) return
+    const observer = new IntersectionObserver(([entry]) => setFooterInView(entry.isIntersecting))
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [])
+
+  const visible = scrolled && !footerInView
 
   const toTop = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches

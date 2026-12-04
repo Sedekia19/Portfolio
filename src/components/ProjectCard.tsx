@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight, Check, Clock } from 'lucide-react'
 import { categoryLabels } from '../data/projects'
 import type { Project } from '../data/types'
 import { buttonClass, cardClass } from '../lib/styles'
@@ -16,14 +16,7 @@ const MAX_FEATURES = 3
 
 export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const extraFeatures = project.features.length - MAX_FEATURES
-  const pendingNote =
-    !project.githubUrl && !project.demoUrl
-      ? 'Repository & live demo coming soon'
-      : !project.githubUrl
-        ? 'Repository coming soon'
-        : !project.demoUrl
-          ? 'Live demo coming soon'
-          : ''
+  const hasLinks = Boolean(project.githubUrl || project.demoUrl)
 
   return (
     <motion.article
@@ -38,7 +31,9 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
       )}
       aria-labelledby={`project-${project.id}-title`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-lavender-100 dark:bg-navy-800">
+      {/* The cover is a mouse shortcut to the details dialog; keyboard and screen-reader users get the "View details" button. */}
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      <div onClick={() => onOpen(project)} className="relative aspect-[16/10] cursor-pointer overflow-hidden bg-lavender-100 dark:bg-navy-800">
         <img
           src={project.image}
           alt={project.imageAlt}
@@ -68,12 +63,8 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
 
-        <dl className="mt-4 space-y-3 text-sm">
-          <div className="rounded-2xl border border-line bg-lavender-500/[0.05] px-3.5 py-2.5">
-            <dt className="text-[0.7rem] font-semibold tracking-wider text-accent uppercase">Problem addressed</dt>
-            <dd className="mt-0.5 leading-relaxed text-fg/85">{project.problem}</dd>
-          </div>
-          {project.features.length > 0 && (
+        {project.features.length > 0 && (
+          <dl className="mt-4 text-sm">
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-wider text-accent uppercase">Key features</dt>
               <dd>
@@ -88,8 +79,8 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
                 </ul>
               </dd>
             </div>
-          )}
-        </dl>
+          </dl>
+        )}
 
         {project.technologies.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies used">
@@ -99,20 +90,26 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
           </ul>
         )}
 
-        <div className="mt-auto pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-6">
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className={buttonClass('primary', 'sm', 'w-full')}
+            className={buttonClass('secondary', 'sm')}
             aria-label={`View details for ${project.title}`}
           >
-            View Details
+            View details
             <ArrowUpRight className="size-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
           </button>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <ProjectLinks project={project} compact />
-          </div>
-          {pendingNote && <p className="mt-2.5 text-center text-xs text-muted">{pendingNote}</p>}
+          {hasLinks ? (
+            <div className="flex gap-2">
+              <ProjectLinks project={project} hideMissing />
+            </div>
+          ) : (
+            <p className="inline-flex items-center gap-1.5 text-xs text-muted">
+              <Clock className="size-3.5" aria-hidden="true" />
+              Code &amp; demo coming soon
+            </p>
+          )}
         </div>
       </div>
     </motion.article>

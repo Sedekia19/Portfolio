@@ -7,12 +7,14 @@ import { GitHubIcon } from './BrandIcons'
 interface ProjectLinksProps {
   project: Project
   size?: ButtonSize
-  /** Compact mode (cards): full-width buttons without the "Soon" pill. */
+  /** Compact mode: full-width buttons without the "Soon" pill. */
   compact?: boolean
+  /** Render nothing for missing links instead of a "coming soon" placeholder (used on cards). */
+  hideMissing?: boolean
 }
 
 /** Repository + live demo links. Missing URLs render a clear "coming soon" state instead of a broken button. */
-export function ProjectLinks({ project, size = 'sm', compact = false }: ProjectLinksProps) {
+export function ProjectLinks({ project, size = 'sm', compact = false, hideMissing = false }: ProjectLinksProps) {
   const items = [
     { href: project.githubUrl, label: 'Code', fullLabel: 'GitHub repository', icon: <GitHubIcon size={15} /> },
     { href: project.demoUrl, label: 'Live Demo', fullLabel: 'Live demo', icon: <ExternalLink className="size-[15px]" aria-hidden="true" /> },
@@ -33,7 +35,7 @@ export function ProjectLinks({ project, size = 'sm', compact = false }: ProjectL
             {item.icon}
             {item.label}
           </a>
-        ) : (
+        ) : hideMissing ? null : (
           <span
             key={item.label}
             role="note"

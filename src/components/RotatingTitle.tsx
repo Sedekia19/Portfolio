@@ -31,7 +31,13 @@ export function RotatingTitle({ titles, interval = 2800 }: RotatingTitleProps) {
         <span aria-hidden="true" className="font-mono text-lavender-500">
           &gt;_
         </span>
-        <span aria-hidden="true" className="relative inline-flex h-7 min-w-0 items-center overflow-hidden">
+        {/* All titles share one grid cell: the invisible copies size the pill to the longest title, so nothing shifts as they rotate. */}
+        <span aria-hidden="true" className="relative grid h-7 min-w-0 items-center overflow-hidden">
+          {titles.map((t) => (
+            <span key={t} className="invisible col-start-1 row-start-1 truncate font-medium tracking-tight">
+              {t}
+            </span>
+          ))}
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={index}
@@ -39,7 +45,7 @@ export function RotatingTitle({ titles, interval = 2800 }: RotatingTitleProps) {
               animate={{ y: '0%', opacity: 1 }}
               exit={{ y: '-100%', opacity: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="block truncate font-medium tracking-tight text-fg"
+              className="col-start-1 row-start-1 block truncate font-medium tracking-tight text-fg"
             >
               {titles[index]}
             </motion.span>

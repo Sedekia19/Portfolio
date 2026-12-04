@@ -40,7 +40,7 @@ export function Projects() {
       description="Academic and personal projects spanning web development, cybersecurity, GIS and digital solutions for real-world challenges."
     >
       <Reveal>
-        <div role="group" aria-label="Filter projects by category" className="no-scrollbar -mx-4 mb-10 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div role="group" aria-label="Filter projects by category" className="mb-10 flex flex-wrap gap-2">
           <LayoutGroup id="project-filters">
             {projectFilters.map((f) => {
               const isActive = filter === f.id
@@ -51,7 +51,7 @@ export function Projects() {
                   aria-pressed={isActive}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    'relative shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-300',
+                    'relative shrink-0 rounded-full border px-3.5 py-2 text-[0.8rem] font-medium transition-colors duration-300 sm:px-4 sm:text-sm',
                     isActive ? 'border-transparent text-white' : 'border-line text-fg/75 hover:border-lavender-400/50 hover:text-accent',
                   )}
                 >
