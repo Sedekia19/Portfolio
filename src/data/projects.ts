@@ -1,18 +1,18 @@
 import type { Project, ProjectCategory } from './types'
 
 /**
- * Featured projects.
+ * Featured projects, taken from the public repositories on
+ * https://github.com/Sedekia19 (each project's README is the source).
  *
  * HOW TO EDIT
  * - Screenshots: put an image in /public/images/projects/ and update `image`.
- *   The current .svg files are designed placeholders.
+ *   The .webp covers are screenshots of the running apps.
  * - `githubUrl` / `demoUrl`: paste the real links. Empty strings ('') show a
  *   "coming soon" state instead of a broken button.
  * - `technologies`: list only the tools you actually used. Empty lists are hidden.
  * - `features`: describe what the project genuinely does or covers.
- *
- * Everything below is based only on the information provided — fill in the
- * placeholders (marked TODO) with real details.
+ * - The category filter bar appears automatically once there are 4 or more
+ *   projects, and only lists categories that have at least one project.
  */
 export const projectFilters: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Projects' },
@@ -31,103 +31,52 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
-    id: 'medicare-hub',
-    title: 'Medicare Hub',
+    id: 'safari-os',
+    title: 'SAFARI OS',
     summary:
-      'A healthcare-related digital solution intended to improve access to healthcare services and information through technology.',
+      'A tourism coordination platform that keeps a traveller’s journey working, even when a local provider cancels at the last minute.',
     description:
-      'Medicare Hub is a healthcare-related digital solution intended to improve access to healthcare services and information through technology.',
-    problem: 'Limited and fragmented access to healthcare services and reliable health information.',
-    features: ['Improved access to healthcare services', 'Access to healthcare information'],
-    technologies: [], // TODO: add the technologies used, e.g. ['React.js', 'Node.js', 'PostgreSQL']
-    categories: ['other'], // TODO: add 'web' if this is a web application
-    image: '/images/projects/medicare-hub.svg',
-    imageAlt: 'Medicare Hub project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-  },
-  {
-    id: 'safe-savannah',
-    title: 'Safe Savannah',
-    summary: 'A technology project focused on wildlife conservation and environmental protection.',
-    description:
-      'Safe Savannah is a technology project focused on supporting wildlife conservation and environmental protection.',
-    problem: 'Threats to wildlife and the natural environment that require better protection and awareness.',
-    features: ['Wildlife conservation support', 'Environmental protection'],
-    technologies: [], // TODO
-    categories: ['other'],
-    image: '/images/projects/safe-savannah.svg',
-    imageAlt: 'Safe Savannah project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-  },
-  {
-    id: 'tourism-management-system',
-    title: 'Tourism Management System',
-    summary: 'A web-based system designed to support tourism-related services and management activities.',
-    description:
-      'The Tourism Management System is a web-based system designed to support tourism-related services and management activities.',
-    problem: 'Tourism services and management activities that are difficult to organise without a central digital system.',
-    features: ['Web-based access', 'Support for tourism-related services', 'Tourism management activities'],
-    technologies: [], // TODO
-    categories: ['web'],
-    image: '/images/projects/tourism-management-system.svg',
-    imageAlt: 'Tourism Management System project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-  },
-  {
-    id: 'secure-file-encryption',
-    title: 'Secure File Encryption System',
-    summary:
-      'A Python-based cybersecurity project demonstrating symmetric and asymmetric encryption to protect files and facilitate secure file transfer.',
-    description:
-      'A Python-based cybersecurity project that demonstrates how symmetric and asymmetric encryption can be used to protect files and facilitate secure file transfer.',
-    problem: 'Sensitive files are exposed to unauthorised access when stored or transferred without protection.',
-    features: ['Symmetric encryption of files', 'Asymmetric encryption', 'Secure file transfer'],
-    technologies: ['Python'],
-    categories: ['cybersecurity'],
-    image: '/images/projects/secure-file-encryption.svg',
-    imageAlt: 'Secure File Encryption System project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-  },
-  {
-    id: 'construction-logistics',
-    title: 'Building Construction & Logistics Management System',
-    summary:
-      'A digital management solution designed to improve construction project tracking, material delivery coordination, inventory management and logistics operations.',
-    description:
-      'A digital management solution designed to improve construction project tracking, material delivery coordination, inventory management and logistics operations.',
-    problem: 'Construction projects that struggle with tracking progress, coordinating material deliveries and managing inventory.',
-    features: ['Construction project tracking', 'Material delivery coordination', 'Inventory management', 'Logistics operations'],
-    technologies: [], // TODO
-    categories: ['other'],
-    image: '/images/projects/construction-logistics.svg',
-    imageAlt: 'Building Construction and Logistics Management System project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-  },
-  {
-    id: 'gis-base-station-analysis',
-    title: 'GIS-Based Mobile Base Station Analysis',
-    summary:
-      'A GIS project assessing existing mobile base station distribution and identifying suitable locations for new base stations.',
-    description:
-      'A GIS project focused on assessing the existing distribution of mobile base stations and identifying suitable locations for new base stations using population distribution, settlement patterns and terrain analysis.',
-    problem: 'Choosing locations for new mobile base stations that serve populations effectively given terrain and settlement patterns.',
+      'SAFARI OS coordinates travellers, local tourism providers and operations staff around one shared journey. Its signature workflow, “Self-Healing Tourism”, reacts to a provider cancellation: it finds the parts of the itinerary that depend on that booking, evaluates feasible alternatives, asks the traveller to approve a replacement and waits for the new provider to confirm. Small businesses can take part from a basic phone by SMS or USSD, replying in English or Kiswahili. Built as a working hackathon MVP with a clearly labelled, fictional Tanzania dataset.',
+    problem:
+      'Tourism coordination is scattered across booking apps, phone calls and messages. A single cancellation can disrupt transport, meals and later activities, while small providers using basic phones are left out of digital systems.',
     features: [
-      'Assessment of existing base station distribution',
-      'Population distribution analysis',
-      'Settlement pattern analysis',
-      'Terrain analysis',
-      'Identification of suitable new sites',
+      'Self-healing recovery when a provider cancels',
+      'Itinerary planning within the traveller’s time and budget',
+      'SMS and USSD booking replies for basic phones, in English or Kiswahili',
+      'Traveller, Partner and Command views that share one backend',
+      'Journey map, booking states and recovery history',
+      'Tested with 50 backend, 33 frontend and 7 browser tests',
     ],
-    technologies: [], // TODO: e.g. ['QGIS'] if used
-    categories: ['gis'],
-    image: '/images/projects/gis-base-station-analysis.svg',
-    imageAlt: 'GIS-Based Mobile Base Station Analysis project cover',
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Docker', 'Africa’s Talking'],
+    categories: ['web'],
+    image: '/images/projects/safari-os.webp',
+    imageAlt: 'SAFARI OS Explore screen: a Zanzibar beach banner reading “Africa awaits. Let SAFARI handle the journey.” above a trip-planning box',
+    githubUrl: 'https://github.com/Sedekia19/Safari-OS',
+    demoUrl: '',
+    status: 'Hackathon MVP',
+  },
+  {
+    id: 'imageguard',
+    title: 'ImageGuard: Image Integrity Lab',
+    summary:
+      'A digital image security and forensics lab that fingerprints original images, simulates tampering attacks and proves whether a file has been changed.',
+    description:
+      'ImageGuard is a local security laboratory with a React dashboard and a FastAPI backend. Originals are registered with a SHA-256 fingerprint and an Ed25519-signed reference. An attack lab then simulates tampering on separate working copies, and the verification centre checks any file against its signed reference, compares decoded pixels and metadata, and shows a pixel difference map. Every result is saved as evidence with downloadable reports and an audit log. Built as a teaching lab for attacker and defender exercises.',
+    problem:
+      'It is hard to prove whether a digital image is the untouched original or has been altered, whether by editing pixels, changing metadata or simply re-saving the file.',
+    features: [
+      'SHA-256 fingerprints and Ed25519-signed references for every original',
+      'Attack lab: pixel edits, metadata changes, recompression, header corruption and format conversion',
+      'Verification with pixel difference maps and clear results: authentic, tampered or invalid',
+      'Downloadable JSON evidence reports and audit logs',
+      'Attacker, defender and administrator roles with hashed passwords and secure sessions',
+    ],
+    technologies: ['React', 'Vite', 'Python', 'FastAPI', 'SQLite', 'Pillow', 'Ed25519 signatures', 'SHA-256'],
+    categories: ['cybersecurity', 'web'],
+    image: '/images/projects/imageguard.webp',
+    imageAlt: 'ImageGuard security overview dashboard showing registered images, simulated attacks, authentic and tampered counts, and a verification activity chart',
+    githubUrl: 'https://github.com/Sedekia19/Image-integrity-system',
+    demoUrl: '',
+    status: 'Security lab',
   },
 ]

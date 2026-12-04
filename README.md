@@ -12,7 +12,7 @@ The site is a fast, accessible single-page app with light and dark themes. It's 
 - **Light and dark mode:** follows the system setting until the visitor picks one, then remembers the choice. A small script in `index.html` sets the theme before the page draws, so there's no flash of the wrong theme.
 - **Sticky glass navigation bar:** highlights the section you're reading and has an accessible mobile menu (Esc to close, `aria-expanded`).
 - **Animated title** in the hero that rotates between titles. Visitors can pause it, and it stays still for people who turn off motion in their system settings.
-- **Project filters** (All / Web Development / Cybersecurity / GIS / Other) and a **project details dialog**. The dialog keeps keyboard focus inside it, closes with Esc, stops the page scrolling behind it and returns focus to the button that opened it.
+- **Projects from GitHub** (SAFARI OS and ImageGuard), with screenshots of the running apps and a **project details dialog**. Category filters (Web Development / Cybersecurity / GIS / Other) appear automatically once there are 4 or more projects. The dialog keeps keyboard focus inside it, closes with Esc, stops the page scrolling behind it and returns focus to the button that opened it.
 - **Honest placeholders:** missing GitHub or demo links show "coming soon" instead of broken buttons. Certificates you haven't filled in are never shown.
 - **Contact form** (EmailJS) with validation, a loading state, and success and error messages. If EmailJS isn't set up, the form **says plainly that the message was not sent**. It then offers to open the visitor's email app with the message already filled in.
 - **Accessibility:** semantic HTML, a "skip to content" link, visible focus outlines, ARIA labels, colour contrast that passes AA, reduced-motion support and alt text on images. It was checked with axe-core and has **0 WCAG 2.1 AA violations** in both themes.
@@ -41,8 +41,8 @@ The site is a fast, accessible single-page app with light and dark themes. It's 
 .
 ├── public/
 │   ├── images/
-│   │   ├── profile.jpg             ← your photograph (placeholder included)
-│   │   ├── projects/               ← project screenshots (designed placeholders included)
+│   │   ├── profile.jpg             ← your photograph
+│   │   ├── projects/               ← project screenshots (16:10)
 │   │   └── certificates/           ← certificate images
 │   ├── cv/
 │   │   └── Rebeca-Sedekia-CV.pdf   ← your CV (draft generated from the portfolio content)
@@ -119,7 +119,7 @@ Search the project for `TODO` to find every field that still needs real informat
 
 1. **Profile photo:** replace `public/images/profile.jpg` with your own portrait. A 4:5 ratio works best, about 800×1000 px, saved as a JPG under 250 kB.
 2. **CV:** replace `public/cv/Rebeca-Sedekia-CV.pdf` with your own CV and keep the same file name. The included file is a draft built *only* from the information on this site. Review it before you use it.
-3. **Project screenshots:** add screenshots to `public/images/projects/` (16:10 ratio, about 1200×750, JPG or WebP). Then update each project's `image` in `src/data/projects.ts`. The current `.svg` files are designed placeholders.
+3. **Project screenshots:** add screenshots to `public/images/projects/` (16:10 ratio, about 1200×750, JPG or WebP). Then update each project's `image` in `src/data/projects.ts`.
 4. **Project details:** for each project, fill in `githubUrl`, `demoUrl` and `technologies`. Only list what is accurate. Empty values show "coming soon" or stay hidden.
 5. **Experience:** add your training dates (`period`) and any specific `activities` in `src/data/experience.ts`.
 6. **Certificates:** put the image in `public/images/certificates/`, fill in an entry in `src/data/certifications.ts` and set `published: true`.
